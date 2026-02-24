@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Calendário - VestLab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="app-body">
+  <div class="app-shell">
+
+    <!-- SIDEBAR (igual Dashboard) -->
+    <aside class="sidebar">
+      <a href="index.html" class="brand" title="Voltar para a Home">
+        <img src="img/logo.png" class="brand-logo" alt="VestLab"/>
+        <span class="brand-text">VestLab</span>
+      </a>
+
+      <nav class="side-nav">
+        <a class="side-link" href="DASHBOARD.html">
+          <span class="dot"></span> Dashboard
+        </a>
+
+        <a class="side-link active" href="calendario.html">
+          <span class="dot"></span> Calendário
+        </a>
+
+        <a class="side-link" href="#">
+          <span class="dot"></span> Simulados
+        </a>
+        <a class="side-link" href="#">
+          <span class="dot"></span> Metas
+        </a>
+        <a class="side-link" href="#">
+          <span class="dot"></span> Estatísticas
+        </a>
+        <a class="side-link" href="#">
+          <span class="dot"></span> Ajustes
+        </a>
+
+        <div class="side-sep"></div>
+
+        <a class="side-link danger" href="index.html" onclick="logout?.(); return false;">
+          <span class="dot"></span> Sair
+        </a>
+      </nav>
+
+      <div class="side-card">
+        <p class="muted">Atalho</p>
+        <p class="side-card-title">Crie um evento agora</p>
+        <a class="side-card-btn" href="#" id="sideNewEvent">Criar evento</a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="app-main">
+      <!-- Topbar no estilo interno -->
+      <header class="app-topbar">
+        <div>
+          <h1 class="app-title">Calendário</h1>
+          <p class="app-subtitle">Planejamento semanal de provas, atividades e simulados.</p>
+        </div>
+
+        <div class="app-actions">
+          <button class="cal-nav-btn" id="prevWeek" title="Semana anterior">◀</button>
+          <div class="cal-range" id="weekRange">Semana</div>
+          <button class="cal-nav-btn" id="nextWeek" title="Próxima semana">▶</button>
+          <button class="cal-today" id="goToday">Hoje</button>
+          <button class="btn btn-primary" id="btnNewEvent">+ Criar evento</button>
+        </div>
+      </header>
+
+      <!-- Conteúdo do calendário -->
+      <div class="cal-wrap" style="padding: 0;">
+
+        <section class="cal-grid-area">
+          <!-- CALENDÁRIO (semana) -->
+          <div class="week">
+            <div class="week-head">
+              <div class="week-head-cell time-col"></div>
+              <div class="week-head-cell" id="d1"></div>
+              <div class="week-head-cell" id="d2"></div>
+              <div class="week-head-cell" id="d3"></div>
+              <div class="week-head-cell" id="d4"></div>
+              <div class="week-head-cell" id="d5"></div>
+              <div class="week-head-cell" id="d6"></div>
+              <div class="week-head-cell" id="d7"></div>
+            </div>
+
+            <div class="week-body" id="weekBody">
+              <!-- Linhas + eventos via JS -->
+            </div>
+          </div>
+
+          <!-- Painel lateral -->
+          <aside class="cal-side">
+            <div class="side-card">
+              <div class="side-card-head">
+                <h2>Agenda de hoje</h2>
+                <span class="pill" id="todayPill">Hoje</span>
+              </div>
+
+              <div class="side-list" id="todayList"></div>
+
+              <div class="side-hint">
+                Dica: use <b>Prova</b> para avaliações e <b>Atividade</b> para trabalhos/listas.
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-card-head">
+                <h2>Filtros</h2>
+              </div>
+
+              <label class="chk">
+                <input type="checkbox" data-filter="prova" checked>
+                <span>Prova</span>
+              </label>
+
+              <label class="chk">
+                <input type="checkbox" data-filter="atividade" checked>
+                <span>Atividade</span>
+              </label>
+
+              <label class="chk">
+                <input type="checkbox" data-filter="simulado" checked>
+                <span>Simulado</span>
+              </label>
+
+              <label class="chk">
+                <input type="checkbox" data-filter="revisao" checked>
+                <span>Revisão</span>
+              </label>
+
+              <label class="chk">
+                <input type="checkbox" data-filter="meta" checked>
+                <span>Meta</span>
+              </label>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Criar evento</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+
+      <form class="modal-form" id="eventForm">
+        <input type="hidden" id="eventId" />
+
+        <div class="two">
+          <div>
+            <label>Título</label>
+            <input id="title" type="text" placeholder="Ex.: Prova de Física" required />
+          </div>
+
+          <div>
+            <label>Tipo</label>
+            <select id="type" required>
+              <option value="prova">Prova</option>
+              <option value="atividade">Atividade</option>
+              <option value="simulado">Simulado</option>
+              <option value="revisao">Revisão</option>
+              <option value="meta">Meta</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <label>Data</label>
+            <input id="date" type="date" required />
+          </div>
+          <div>
+            <label>Matéria</label>
+            <input id="subject" type="text" placeholder="Ex.: Matemática / Redação" />
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <label>Início</label>
+            <input id="start" type="time" required />
+          </div>
+          <div>
+            <label>Fim</label>
+            <input id="end" type="time" required />
+          </div>
+        </div>
+
+        <div>
+          <label>Descrição</label>
+          <textarea id="desc" placeholder="Conteúdo / instruções / link do material..."></textarea>
+        </div>
+
+        <div class="two">
+          <div>
+            <label>Status</label>
+            <select id="status">
+              <option value="planejado">Planejado</option>
+              <option value="em_andamento">Em andamento</option>
+              <option value="concluido">Concluído</option>
+              <option value="atrasado">Atrasado</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Turma (opcional)</label>
+            <input id="group" type="text" placeholder="Ex.: 3ºA / turma UFSC" />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-soft" id="deleteBtn">Excluir</button>
+          <button type="button" class="btn-ghost" id="cancelBtn">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="calendar.js"></script>
+
+  <script>
+    // Faz o botão da sidebar abrir o mesmo modal do botão principal
+    const sideBtn = document.getElementById("sideNewEvent");
+    const topBtn = document.getElementById("btnNewEvent");
+    if (sideBtn && topBtn) {
+      sideBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        topBtn.click();
+      });
+    }
+  </script>
+</body>
+</html>

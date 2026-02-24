@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - VestLab</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body class="app-body">
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a href="index.html" class="brand" title="Voltar para a Home">
+        <img src="img/logo.png" class="brand-logo" alt="VestLab"/>
+        <span class="brand-text">VestLab</span>
+      </a>
+
+      <nav class="side-nav">
+        <a class="side-link" href="DASHBOARD.html" data-page="dashboard">
+          <span class="dot"></span> Dashboard
+        </a>
+
+        <a class="side-link" href="calendario.html" data-page="calendario">
+          <span class="dot"></span> Calendário
+        </a>
+
+        <a class="side-link" href="#" data-page="simulados">
+          <span class="dot"></span> Simulados
+        </a>
+        <a class="side-link" href="#" data-page="metas">
+          <span class="dot"></span> Metas
+        </a>
+        <a class="side-link" href="#" data-page="estatisticas">
+          <span class="dot"></span> Estatísticas
+        </a>
+        <a class="side-link" href="#" data-page="ajustes">
+          <span class="dot"></span> Ajustes
+        </a>
+
+        <div class="side-sep"></div>
+
+        <a class="side-link danger" href="index.html" onclick="logout?.(); return false;">
+          <span class="dot"></span> Sair
+        </a>
+      </nav>
+
+      <div class="side-card">
+        <p class="muted">Dica rápida</p>
+        <p class="side-card-title">Crie um simulado com 30 questões</p>
+        <a class="side-card-btn" href="#">Começar</a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="app-main">
+      <header class="app-topbar">
+        <div>
+          <h1 class="app-title">Olá, Guilherme 👋</h1>
+          <p class="app-subtitle">Seu painel de performance e estratégia.</p>
+        </div>
+
+        <div class="app-actions">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span id="todayLabel">Hoje</span>
+          </div>
+          <a class="btn btn-primary" href="#">Novo simulado</a>
+        </div>
+      </header>
+
+      <!-- KPI CARDS -->
+      <section class="kpi-grid">
+        <article class="kpi">
+          <div class="kpi-icon">📌</div>
+          <div class="kpi-meta">
+            <p class="kpi-label">Meta da semana</p>
+            <h3 class="kpi-value">180 questões</h3>
+          </div>
+        </article>
+
+        <!-- ✅ Vai virar DINÂMICO -->
+        <article class="kpi">
+          <div class="kpi-icon">⏱</div>
+          <div class="kpi-meta">
+            <p class="kpi-label">Tempo focado (hoje)</p>
+            <h3 class="kpi-value" id="focusTodayKpi">0m</h3>
+          </div>
+        </article>
+
+        <article class="kpi">
+          <div class="kpi-icon">🎯</div>
+          <div class="kpi-meta">
+            <p class="kpi-label">Acertos (7 dias)</p>
+            <h3 class="kpi-value">72%</h3>
+          </div>
+        </article>
+
+        <!-- ✅ Vai virar DINÂMICO -->
+        <article class="kpi kpi-accent">
+          <div class="kpi-icon">🔥</div>
+          <div class="kpi-meta">
+            <p class="kpi-label">Sequência (streak)</p>
+            <h3 class="kpi-value" id="streakKpi">0 dias</h3>
+          </div>
+        </article>
+      </section>
+
+      <!-- PANELS -->
+      <section class="panel-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Progresso da Meta</h2>
+            <span class="tag tag-green">Semana</span>
+          </div>
+
+          <div class="progress-row">
+            <div>
+              <p class="muted">Restante</p>
+              <p class="big">42 questões</p>
+            </div>
+            <div class="progress-right">
+              <p class="muted">Feito</p>
+              <p class="big">138</p>
+            </div>
+          </div>
+
+          <div class="progress">
+            <div class="progress-bar" style="width: 76%"></div>
+          </div>
+
+          <p class="hint">Mantenha o ritmo: +20 questões/dia bate sua meta.</p>
+        </article>
+
+        <!-- ✅ NOVO: Timer / Sessão -->
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Sessão de foco</h2>
+            <span class="tag tag-blue" id="sessionStatus">Parado</span>
+          </div>
+
+          <div class="focus-wrap">
+            <div class="focus-time" id="sessionClock">00:00:00</div>
+
+            <div class="focus-row">
+              <div class="focus-mini">
+                <p class="muted">Hoje</p>
+                <p class="big" id="focusTodayPanel">0m</p>
+              </div>
+              <div class="focus-mini">
+                <p class="muted">Streak</p>
+                <p class="big" id="streakPanel">0 dias</p>
+              </div>
+              <div class="focus-mini">
+                <p class="muted">Meta sessão</p>
+                <p class="big"><span id="sessionGoalLabel">25m</span></p>
+              </div>
+            </div>
+
+            <div class="focus-actions">
+              <button class="btn focus-btn" id="btnStart">Iniciar</button>
+              <button class="btn focus-btn ghost" id="btnPause" disabled>Pausar</button>
+              <button class="btn focus-btn soft" id="btnStop" disabled>Encerrar</button>
+              <button class="btn focus-btn danger" id="btnResetDay" title="Zera o tempo de hoje (debug)">Reset hoje</button>
+            </div>
+
+            <div class="focus-settings">
+              <label class="focus-label">
+                <span>Meta da sessão</span>
+                <select id="sessionGoal">
+                  <option value="15">15 min</option>
+                  <option value="25" selected>25 min</option>
+                  <option value="45">45 min</option>
+                  <option value="60">60 min</option>
+                  <option value="90">90 min</option>
+                </select>
+              </label>
+
+              <label class="focus-label">
+                <span>Contar para streak a partir de</span>
+                <select id="streakMin">
+                  <option value="10">10 min/dia</option>
+                  <option value="20" selected>20 min/dia</option>
+                  <option value="30">30 min/dia</option>
+                  <option value="45">45 min/dia</option>
+                </select>
+              </label>
+            </div>
+
+            <p class="hint" id="focusHint">Dica: inicia a sessão e deixa rodando. Ao encerrar, soma no “Tempo focado (hoje)”.</p>
+          </div>
+        </article>
+
+        <article class="panel panel-wide">
+          <div class="panel-head">
+            <h2>Últimos simulados</h2>
+            <a class="link" href="#">Ver todos</a>
+          </div>
+
+          <div class="table">
+            <div class="row head">
+              <span>Simulado</span><span>Matérias</span><span>Acertos</span><span>Tempo</span><span>Status</span>
+            </div>
+
+            <div class="row">
+              <span>UFSC — 30Q</span><span>Mat/Fís</span><span>21/30</span><span>01:12</span>
+              <span class="badge ok">Ok</span>
+            </div>
+
+            <div class="row">
+              <span>UFPR — 20Q</span><span>Bio/Qui</span><span>12/20</span><span>00:52</span>
+              <span class="badge warn">Revisar</span>
+            </div>
+
+            <div class="row">
+              <span>UFRGS — 25Q</span><span>Hist/Geo</span><span>18/25</span><span>01:05</span>
+              <span class="badge ok">Ok</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="dashboard.js"></script>
+
+  <script>
+    // Data no topo
+    const el = document.getElementById("todayLabel");
+    if (el) {
+      const d = new Date();
+      el.textContent = d.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "long" });
+    }
+
+    // Marca ativo na sidebar automaticamente
+    (function(){
+      const current = (window.location.pathname.split("/").pop() || "").toLowerCase();
+      const links = document.querySelectorAll(".side-link[href]");
+      links.forEach(a => a.classList.remove("active"));
+
+      if (current.includes("dashboard")) {
+        document.querySelector('.side-link[href*="DASHBOARD"]')?.classList.add("active");
+        document.querySelector('.side-link[href*="dashboard"]')?.classList.add("active");
+      }
+      if (current.includes("calendario")) {
+        document.querySelector('.side-link[href*="calendario"]')?.classList.add("active");
+      }
+    })();
+  </script>
+</body>
+</html>
